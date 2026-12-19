@@ -4,6 +4,8 @@
 [![Paper 1.21.1](https://img.shields.io/badge/Paper-1.21.1-green.svg)](https://papermc.io/)
 [![Java 21](https://img.shields.io/badge/Java-21-orange.svg)](https://adoptium.net/)
 
+**Русский** | [English](README.en.md)
+
 Модифицированная версия плагина [RegionVision — WorldGuard/WorldEdit Visualization](https://www.spigotmc.org/resources/regionvision-worldguard-worldedit-visualization.130649/) от [KrissaN](https://www.spigotmc.org/resources/authors/krissan.1714414/) для **Paper 1.21.1**. Показывает приваты WorldGuard: соседние территории, их владельцев и границы — чтобы приватить было удобно и не «вслепую».
 
 ## Возможности
