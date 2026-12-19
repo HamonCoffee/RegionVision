@@ -4,93 +4,93 @@
 [![Paper 1.21.1](https://img.shields.io/badge/Paper-1.21.1-green.svg)](https://papermc.io/)
 [![Java 21](https://img.shields.io/badge/Java-21-orange.svg)](https://adoptium.net/)
 
-**Русский** | [English](README.en.md)
+**English** | [Русский](README.ru.md)
 
-Модифицированная версия плагина [RegionVision — WorldGuard/WorldEdit Visualization](https://www.spigotmc.org/resources/regionvision-worldguard-worldedit-visualization.130649/) от [KrissaN](https://www.spigotmc.org/resources/authors/krissan.1714414/) для **Paper 1.21.1**. Показывает приваты WorldGuard: соседние территории, их владельцев и границы — чтобы приватить было удобно и не «вслепую».
+A modified version of [RegionVision — WorldGuard/WorldEdit Visualization](https://www.spigotmc.org/resources/regionvision-worldguard-worldedit-visualization.130649/) by [KrissaN](https://www.spigotmc.org/resources/authors/krissan.1714414/) for **Paper 1.21.1**. It visualizes WorldGuard regions — nearby claims, their owners and borders — so claiming land is convenient instead of blind.
 
-## Возможности
+## Features
 
-- **Автопоказ соседних приватов с палочкой WorldEdit.** Пока в руке палочка (по умолчанию деревянный топор; предмет берётся из конфига WorldEdit), одновременно рисуются границы всех приватов в радиусе:
-  - зелёным — ваши приваты (где вы владелец или участник);
-  - красным — чужие приваты;
-  - фиолетовым — текущее выделение WorldEdit (если включена собственная обводка RegionVision).
-- **Action bar с текущим приватом.** Пока палочка в руке, над хотбаром показывается название привата и его владелец, а на свободной территории — «Территория свободна».
-- **Список рядом находящихся приватов в чате.** При взятии палочки и при изменении набора приватов выводится список: название, владелец, расстояние.
-- **`/rv near [радиус]`** — ручной показ всех соседних приватов на 15 секунд.
-- **`/rv show`, `/rv info`, `/rv view`** — информация о привате и его визуализация.
-- **Постоянные приваты** (`/rv perm ...`) — постоянно отображаемые регионы с настраиваемым цветом, плотностью частиц и уведомлениями при входе.
-- **Своя обводка выделения WorldEdit** (опционально) — по умолчанию выключена, чтобы не дублировать [WorldEditSelectionVisualizer](https://modrinth.com/plugin/worldeditselectionvisualizer).
+- **Automatic nearby region overlay with the WorldEdit wand.** While you hold the wand (a wooden axe by default; the item is read from the WorldEdit config), borders of every region within radius are drawn at once:
+  - green — your regions (where you are an owner or member);
+  - red — other players' regions;
+  - purple — the current WorldEdit selection (if RegionVision's own selection outline is enabled).
+- **Action bar with the current region.** While the wand is in your hand, the action bar above the hotbar shows the region name and its owner, or "Territory is free" when you are outside any region.
+- **Chat list of nearby regions.** When you take the wand and whenever the set of nearby regions changes, a list is printed: name, owner, distance.
+- **`/rv near [radius]`** — manually show all nearby regions for 15 seconds.
+- **`/rv show`, `/rv info`, `/rv view`** — inspect and visualize a region.
+- **Permanent regions** (`/rv perm ...`) — regions that are always displayed, with configurable color, particle density and entry notifications.
+- **Own WorldEdit selection outline** (optional) — disabled by default to avoid duplicating [WorldEditSelectionVisualizer](https://modrinth.com/plugin/worldeditselectionvisualizer).
 
-## Требования
+## Requirements
 
 - Paper **1.21.1** (Java 21)
 - [WorldGuard](https://modrinth.com/plugin/worldguard) **7.0.12+**
 - [WorldEdit](https://modrinth.com/plugin/worldedit) **7.3.6+**
 
-## Установка
+## Installation
 
-1. Скачайте `RegionVision-1.1.2.jar` из [Releases](https://github.com/HamonCoffee/RegionVision/releases) или из корня репозитория.
-2. Положите jar в папку `plugins/` сервера.
-3. Перезапустите сервер — создастся `plugins/RegionVision/config.yml`.
-4. При необходимости отредактируйте конфиг и выполните `/rv reload`.
+1. Download `RegionVision-1.1.2.jar` from [Releases](https://github.com/HamonCoffee/RegionVision/releases) or from the repository root.
+2. Put the jar into the server's `plugins/` folder.
+3. Restart the server — `plugins/RegionVision/config.yml` will be generated.
+4. Optionally edit the config and run `/rv reload`.
 
-## Использование
+## Usage
 
-Возьмите палочку WorldEdit — рядом с вами подсветятся все приваты, а в action bar появится информация о текущей территории.
+Take the WorldEdit wand — all regions around you are highlighted, and the action bar shows information about your current territory.
 
-### Команды
+### Commands
 
-| Команда | Описание | Право |
+| Command | Description | Permission |
 | --- | --- | --- |
-| `/rv show` | Показать приват, в котором вы стоите | `regionvision.use` |
-| `/rv clear` | Убрать все визуализации | `regionvision.use` |
-| `/rv near [радиус]` | Показать все соседние приваты на 15 секунд | `regionvision.near` |
-| `/rv info [приват]` | Информация о привате | `regionvision.info` |
-| `/rv view <приват>` | Показать приват удалённо | `regionvision.view.remote` |
-| `/rv toggle selection` | Переключить свою обводку выделения WorldEdit (работает при `selection.enabled: true`) | `regionvision.toggle` |
-| `/rv perm add\|remove\|color\|density\|distance\|message\|particles ...` | Настройка постоянных приватов | `regionvision.admin` |
-| `/rv reload` | Перезагрузить конфиг | `regionvision.admin` |
+| `/rv show` | Show the region you are standing in | `regionvision.use` |
+| `/rv clear` | Clear all visualizations | `regionvision.use` |
+| `/rv near [radius]` | Show all nearby regions for 15 seconds | `regionvision.near` |
+| `/rv info [region]` | Region information | `regionvision.info` |
+| `/rv view <region>` | Show a region remotely | `regionvision.view.remote` |
+| `/rv toggle selection` | Toggle RegionVision's own WorldEdit selection outline (requires `selection.enabled: true`) | `regionvision.toggle` |
+| `/rv perm add\|remove\|color\|density\|distance\|message\|particles ...` | Configure permanent regions | `regionvision.admin` |
+| `/rv reload` | Reload the configuration | `regionvision.admin` |
 
-Псевдонимы команды: `/regionvision`, `/rv`, `/wgv`.
+Command aliases: `/regionvision`, `/rv`, `/wgv`.
 
-### Права
+### Permissions
 
-| Право | По умолчанию | Назначение |
+| Permission | Default | Purpose |
 | --- | --- | --- |
-| `regionvision.use` | все | `/rv show`, `/rv clear` |
-| `regionvision.near` | все | Автопоказ соседних приватов с палочкой, action bar, `/rv near` |
-| `regionvision.toggle` | все | `/rv toggle selection` |
+| `regionvision.use` | everyone | `/rv show`, `/rv clear` |
+| `regionvision.near` | everyone | Automatic nearby overlay with the wand, action bar, `/rv near` |
+| `regionvision.toggle` | everyone | `/rv toggle selection` |
 | `regionvision.info` | op | `/rv info` |
 | `regionvision.view.remote` | op | `/rv view` |
 | `regionvision.admin` | op | `/rv perm`, `/rv reload` |
 
-## Конфигурация
+## Configuration
 
 ```yaml
-# Своя обводка выделения WorldEdit.
-# Выключена по умолчанию, чтобы не было двух обводок при установленном WorldEditSelectionVisualizer.
+# RegionVision's own WorldEdit selection outline.
+# Disabled by default to avoid two outlines when WorldEditSelectionVisualizer is installed.
 selection:
   enabled: false
 
 visualizer:
-  duration: 15              # длительность /rv show, /rv view и ручного /rv near (сек)
-  particle-density: 0.25    # шаг частиц для /rv show, /rv view и постоянных приватов
-  max-near-radius: 100      # максимальный радиус поиска приватов
+  duration: 15              # duration of /rv show, /rv view and manual /rv near (seconds)
+  particle-density: 0.25    # particle step for /rv show, /rv view and permanent regions
+  max-near-radius: 100      # maximum region search radius
 
 near:
-  auto-wand: true           # автопоказ соседних приватов с палочкой WorldEdit
-  radius: 30                # радиус поиска по умолчанию (блоки)
-  max-regions: 15           # максимум ближайших приватов, рисуемых одновременно
-  particle-density: 0.75    # шаг частиц для соседних приватов
-  vertical-range: 32        # докуда вверх/вниз рисовать вертикальные рёбра
-  refresh-ticks: 20         # как часто обновлять список приватов (20 тиков = 1 сек)
-  render-ticks: 10          # как часто отправлять частицы (10 тиков = 0.5 сек)
-  action-bar: true          # action bar с текущим приватом/владельцем
+  auto-wand: true           # automatic nearby overlay while holding the WorldEdit wand
+  radius: 30                # default search radius (blocks)
+  max-regions: 15           # maximum number of nearest regions drawn at once
+  particle-density: 0.75    # particle step for the nearby overlay
+  vertical-range: 32        # how far up/down vertical edges are drawn
+  refresh-ticks: 20         # how often the region list is refreshed (20 ticks = 1 second)
+  render-ticks: 10          # how often particles are sent (10 ticks = 0.5 seconds)
+  action-bar: true          # action bar with the current region/owner
 
 colors:
-  allowed: { r: 0, g: 255, b: 0 }      # свои приваты
-  denied:  { r: 255, g: 0, b: 0 }      # чужие приваты
-  selection: { r: 200, g: 0, b: 255 }  # выделение WorldEdit
+  allowed: { r: 0, g: 255, b: 0 }      # your regions
+  denied:  { r: 255, g: 0, b: 0 }      # other players' regions
+  selection: { r: 200, g: 0, b: 255 }  # WorldEdit selection
 
 messages:
   near-header: "<gray>[RegionVision] <green>Рядом приватов: <white>%count% <gray>(радиус %radius%)"
@@ -98,57 +98,57 @@ messages:
   near-none: "<gray>[RegionVision] <yellow>Рядом приватов не найдено."
   actionbar-free: "<gray>Территория <green>свободна</green>"
   actionbar-region: "<gray>Приват: <aqua>%region%</aqua> <dark_gray>|</dark_gray> <gray>Хозяин: <yellow>%owners%</yellow>"
-  # остальные сообщения — см. src/main/resources/config.yml
+  # other messages — see src/main/resources/config.yml
 ```
 
-Все сообщения поддерживают [MiniMessage](https://docs.advntr.dev/minimessage/format.html). Если в вашем старом `config.yml` нет новых ключей, плагин использует значения по умолчанию — конфиг можно не пересоздавать.
+All messages support [MiniMessage](https://docs.advntr.dev/minimessage/format.html). If your existing `config.yml` is missing new keys, the plugin falls back to the defaults, so you do not have to regenerate the config.
 
-## Как это работает
+## How it works
 
-- Приваты ищутся в главном потоке сервера через WorldGuard API; геометрия частиц считается асинхронно и обрезается по радиусу игрока, поэтому большие регионы не создают лишнюю нагрузку.
-- `__global__` и другие нефизические регионы игнорируются.
-- Для кубоидных приватов рисуется контур на уровне игрока и вертикальные рёбра; для polygonal-регионов — контур по вершинам полигона.
-- В action bar показывается приоритетный физический регион в точке игрока.
-- Имена владельцев берутся из профилей игроков; если имя ещё неизвестно серверу, показывается UUID.
+- Regions are queried on the server's main thread through the WorldGuard API; particle geometry is computed asynchronously and clipped to the player's radius, so large regions do not add unnecessary load.
+- `__global__` and other non-physical regions are ignored.
+- For cuboid regions the outline is drawn at the player's Y level plus vertical edges; for polygonal regions the actual polygon outline is drawn.
+- The action bar shows the highest-priority physical region at the player's position.
+- Owner names are resolved from player profiles; if the server does not know a name yet, the UUID is shown.
 
-## Сборка из исходников
+## Building from source
 
-Нужны **JDK 21** и **Maven 3.9+**:
+You need **JDK 21** and **Maven 3.9+**:
 
 ```bash
 mvn clean package
 ```
 
-Готовый jar появится в `target/RegionVision-1.1.2.jar`. bStats подключается в shaded-jar с релокацией в `com.regionvision.bstats`.
+The resulting jar is placed at `target/RegionVision-1.1.2.jar`. bStats is bundled into the shaded jar and relocated to `com.regionvision.bstats`.
 
-В `src/test/java/com/regionvision/utils/GeometryUtilCheck.java` лежит assert-самопроверка обрезки геометрии по радиусу (запускается как обычный `main`-класс с classpath проекта).
+`src/test/java/com/regionvision/utils/GeometryUtilCheck.java` contains an assert-based self-check for radius geometry clipping (run it as a regular `main` class with the project classpath).
 
-Структура проекта:
+Project structure:
 
 ```
 src/main/java/com/regionvision/
-├── RegionVisionPlugin.java          # точка входа
+├── RegionVisionPlugin.java          # entry point
 ├── listeners/
-│   ├── RegionEnterListener.java     # уведомления при входе в постоянный приват
-│   └── WorldEditListener.java       # обводка выделения WorldEdit (опционально)
+│   ├── RegionEnterListener.java     # entry notifications for permanent regions
+│   └── WorldEditListener.java       # WorldEdit selection outline (optional)
 ├── managers/
-│   ├── CommandManager.java          # команды /rv
-│   ├── PermanentRegionManager.java  # постоянные приваты
-│   └── VisualizerManager.java       # частицы, nearby-режим, action bar
+│   ├── CommandManager.java          # /rv commands
+│   ├── PermanentRegionManager.java  # permanent regions
+│   └── VisualizerManager.java       # particles, nearby mode, action bar
 └── utils/
-    ├── GeometryUtil.java            # построение и обрезка контуров
-    └── WorldGuardUtil.java          # обёртка над WorldGuard API
+    ├── GeometryUtil.java            # outline generation and clipping
+    └── WorldGuardUtil.java          # WorldGuard API wrapper
 ```
 
-## Авторы и благодарности
+## Credits
 
-- **Оригинальный плагин:** [RegionVision — WorldGuard/WorldEdit Visualization](https://www.spigotmc.org/resources/regionvision-worldguard-worldedit-visualization.130649/) — автор [KrissaN](https://www.spigotmc.org/resources/authors/krissan.1714414/). Эта версия является модификацией оригинала.
-- **Доработка и поддержка:** [HamonCoffee](https://github.com/HamonCoffee).
+- **Original plugin:** [RegionVision — WorldGuard/WorldEdit Visualization](https://www.spigotmc.org/resources/regionvision-worldguard-worldedit-visualization.130649/) by [KrissaN](https://www.spigotmc.org/resources/authors/krissan.1714414/). This version is a modification of the original.
+- **Modification and maintenance:** [HamonCoffee](https://github.com/HamonCoffee).
 
-## Лицензия
+## License
 
-Проект распространяется под лицензией [GNU General Public License v3.0](LICENSE).
+This project is licensed under the [GNU General Public License v3.0](LICENSE).
 
-Используемые сторонние компоненты:
-- [bStats](https://github.com/bStats/bStats) (MIT) — включается в shaded-jar с релокацией пакета;
-- WorldGuard и WorldEdit (GPLv3) — подключаются как отдельные плагины сервера и в этот jar не входят.
+Third-party components:
+- [bStats](https://github.com/bStats/bStats) (MIT) — bundled into the shaded jar with package relocation;
+- WorldGuard and WorldEdit (GPLv3) — separate server plugins, not included in this jar.
