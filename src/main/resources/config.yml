@@ -1,0 +1,80 @@
+# =============================================================
+# RegionVision Configuration
+# Compatible with Minecraft 1.21
+# =============================================================
+
+selection:
+  # RegionVision's own WorldEdit selection outline.
+  # Off by default: WorldEditSelectionVisualizer already draws the selection (otherwise you get two outlines).
+  # Set to true only if no other plugin visualizes the WorldEdit selection.
+  enabled: false
+
+visualizer:
+  # Duration (in seconds) that STATIC region particles remain visible
+  # Also used as the duration of the manual /rv near command
+  # Note: WorldEdit selections are now persistent until cleared
+  duration: 15
+
+  # Distance between individual particles along the lines
+  # 0.25 = Very dense (solid line look)
+  # 0.50 = Balanced
+  # 1.00 = Sparse (dots)
+  particle-density: 0.25
+
+  # Maximum radius for the /rv near command to prevent server freezing
+  max-near-radius: 100
+
+# Nearby regions overlay (shown automatically while holding the WorldEdit wand)
+near:
+  # Show nearby regions automatically while the WorldEdit wand is held
+  auto-wand: true
+
+  # Default search radius in blocks (also used when the wand overlay starts)
+  radius: 30
+
+  # Maximum number of nearest regions to draw at once
+  max-regions: 15
+
+  # Distance between particles for the nearby overlay (0.5 - 2.0)
+  particle-density: 0.75
+
+  # How far above/below the player vertical region edges are drawn
+  vertical-range: 32
+
+  # How often the nearby region list is refreshed, in ticks (20 ticks = 1 second)
+  refresh-ticks: 20
+
+  # How often particles are re-sent, in ticks (10 ticks = 0.5 seconds)
+  render-ticks: 10
+
+  # Show an action bar with the current region owner (or "free") while holding the WorldEdit wand
+  action-bar: true
+
+colors:
+  # RGB values for particles
+  allowed:
+    r: 0
+    g: 255
+    b: 0
+  denied:
+    r: 255
+    g: 0
+    b: 0
+  selection:
+    r: 200
+    g: 0
+    b: 255  # Bright Purple
+
+messages:
+  prefix: "<gray>[<gradient:#00ff00:#00aa00>RegionVision</gradient>] <reset>"
+  no-permission: "<red>You do not have permission to use this."
+  region-shown: "<green>Visualizing region: <white>%region%"
+  no-region-found: "<yellow>No region found at this location."
+  selection-enabled: "<green>Auto-selection visualization enabled."
+  selection-disabled: "<red>Auto-selection visualization disabled."
+  reloaded: "<green>Configuration reloaded."
+  near-header: "<gray>[RegionVision] <green>Рядом приватов: <white>%count% <gray>(радиус %radius%)"
+  near-line: "  <gray>-</gray> %name% <gray>| владелец: <yellow>%owners%</yellow> <gray>| ~%distance% м"
+  near-none: "<gray>[RegionVision] <yellow>Рядом приватов не найдено."
+  actionbar-free: "<gray>Территория <green>свободна</green>"
+  actionbar-region: "<gray>Приват: <aqua>%region%</aqua> <dark_gray>|</dark_gray> <gray>Хозяин: <yellow>%owners%</yellow>"
