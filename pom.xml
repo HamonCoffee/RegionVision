@@ -11,6 +11,7 @@
 
     <name>RegionVision</name>
     <url>https://github.com/HamonCoffee/RegionVision</url>
+    <inceptionYear>2024</inceptionYear>
 
     <licenses>
         <license>
@@ -21,6 +22,11 @@
     </licenses>
 
     <developers>
+        <developer>
+            <id>KrissaN</id>
+            <name>KrissaN</name>
+            <url>https://www.spigotmc.org/resources/authors/krissan.1714414/</url>
+        </developer>
         <developer>
             <id>HamonCoffee</id>
             <name>HamonCoffee</name>
