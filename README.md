@@ -8,6 +8,25 @@
 
 A modified version of [RegionVision — WorldGuard/WorldEdit Visualization](https://www.spigotmc.org/resources/regionvision-worldguard-worldedit-visualization.130649/) by [KrissaN](https://www.spigotmc.org/resources/authors/krissan.1714414/) for **Paper 1.21.1**. It visualizes WorldGuard regions — nearby claims, their owners and borders — so claiming land is convenient instead of blind.
 
+## Why this version
+
+This is a maintained fork of the original RegionVision with the issues that made claiming land frustrating fixed.
+
+### Fixed: it was impossible to see more than one claimed region
+
+In the original plugin `/rv near` announced that several regions were found, but only one of them ever remained visible. Every `showRegion()` call cancelled the previous particle task, so after looping over the results only the last region stayed on screen — seeing more than one claimed region at a time was impossible.
+
+This version renders the whole nearby set with a single renderer: every claim within radius is shown at once (up to `near.max-regions`, 15 by default), refreshed while you move and colored by ownership — green for your regions, red for other players' regions. You see your neighbours' borders before you claim, so you no longer have to claim blind.
+
+### Other fixes and improvements
+
+- **Automatic overlay with the WorldEdit wand** — just hold the wand; no command needed. The overlay disappears when you put it away.
+- **Owner in the action bar** — shows the current region and its owner, or reports that the territory is free.
+- **Human-readable owner names** — UUIDs are resolved to player names instead of printing `uuid:...` in the nearby list.
+- **Correct region data** — `__global__` and other non-physical regions are excluded, and polygonal regions are drawn as their actual outline instead of a bounding box.
+- **Built for servers** — region lookups run on the main thread; particle geometry is computed asynchronously and clipped to the player's radius, so large or numerous regions do not add unnecessary load.
+- **No double selection outline** — RegionVision's own WorldEdit selection outline is disabled by default, so it does not clash with WorldEditSelectionVisualizer.
+
 ## Features
 
 - **Automatic nearby region overlay with the WorldEdit wand.** While you hold the wand (a wooden axe by default; the item is read from the WorldEdit config), borders of every region within radius are drawn at once:
